@@ -63,6 +63,8 @@ npm test
 ### 3.er año
 
 - [Consultando Ando](https://franco704.github.io/consultando-ando/): Gestión de Datos ([repositorio](https://github.com/Franco704/consultando-ando))
+- [Prototipando Ando](https://franco704.github.io/prototipando-ando/): Diseño UX para Productos Digitales ([repositorio](https://github.com/Franco704/prototipando-ando))
+- [Cifrando Ando](https://franco704.github.io/cifrando-ando/): Seguridad Informática ([repositorio](https://github.com/Franco704/cifrando-ando))
 - [Backeando Ando](https://franco704.github.io/backeando-ando/): Desarrollo de Software, backend ([repositorio](https://github.com/Franco704/backeando-ando))
 - [Fronteando Ando](https://franco704.github.io/fronteando-ando/): Desarrollo de Software, frontend ([repositorio](https://github.com/Franco704/fronteando-ando))
 - [Diseñando Ando](https://franco704.github.io/disenando-ando/): Diseño de Sistemas de Información ([repositorio](https://github.com/Franco704/disenando-ando))

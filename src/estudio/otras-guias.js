@@ -10,6 +10,8 @@ export const OTRAS_GUIAS = [
   ] },
   { anio: '3.er año', guias: [
     ['Consultando Ando', 'Gestión de Datos: modelado, normalización y SQL en el navegador', 'consultando-ando'],
+    ['Prototipando Ando', 'Diseño UX para Productos Digitales', 'prototipando-ando'],
+    ['Cifrando Ando', 'Seguridad Informática: criptografía y ataques', 'cifrando-ando'],
     ['Backeando Ando', 'Desarrollo de software backend: C#, ASP.NET, EF Core', 'backeando-ando'],
     ['Fronteando Ando', 'Desarrollo frontend: HTML, CSS, JavaScript, React', 'fronteando-ando'],
     ['Diseñando Ando', 'Diseño de Sistemas de Información: UML, GRASP, GoF', 'disenando-ando'],
