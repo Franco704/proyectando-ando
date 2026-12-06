@@ -1,0 +1,110 @@
+/* Piezas propias de Álgebra y Geometría: la hoja cuadriculada, los números de módulo entre corchetes de matriz,
+   la entrada de matrices, los juegos, los apuntes y los videos. */
+
+/* Hoja cuadriculada: solo en el fondo de la página; las tarjetas y paneles quedan lisos para que el texto se lea. */
+body {
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: var(--paso-cuadricula) var(--paso-cuadricula);
+  background-attachment: fixed;
+}
+.barra, .nav, .dock, .modulo__indice { background-color: var(--papel); }
+
+/* Títulos con el ancho variable de Archivo: más condensados cuanto más grandes */
+.portada__titulo, .modulo__titulo, .pagina__titulo, .parcial__titulo { font-stretch: 88%; }
+.portada__titulo { font-weight: 850; letter-spacing: -0.035em; }
+.portada__escena { border-block: 1px solid var(--linea); background: var(--superficie); }
+@media (min-width: 768px) { .portada__escena { border: 1px solid var(--linea); border-radius: var(--r-medio); } }
+.portada__lectura { font-family: var(--f-ui); font-weight: 600; }
+
+/* El número de cada módulo va entre corchetes, como un elemento de matriz */
+.fila-modulo__tp, .modulo__tp, .ranking__tp { position: relative; padding: 0 0.32em; }
+.fila-modulo__tp::before, .fila-modulo__tp::after, .modulo__tp::before, .modulo__tp::after, .ranking__tp::before, .ranking__tp::after {
+  content: ''; position: absolute; top: -0.08em; bottom: -0.08em; width: 0.18em;
+  border: 2px solid currentColor; opacity: 0.55;
+}
+.modulo__tp::before, .modulo__tp::after { border-width: 4px; top: 0; bottom: -0.1em; }
+.fila-modulo__tp::before, .modulo__tp::before, .ranking__tp::before { left: 0; border-right: 0; }
+.fila-modulo__tp::after, .modulo__tp::after, .ranking__tp::after { right: 0; border-left: 0; }
+.modulo__aviso {
+  margin-top: var(--e-4); max-width: var(--medida); padding: var(--e-3) var(--e-4);
+  border-left: 3px solid var(--ambar); background: var(--superficie); font-size: var(--t--1); border-radius: 0 var(--r-chico) var(--r-chico) 0;
+}
+
+/* Tablas de la teoría */
+.tabla { overflow-x: auto; max-width: 100%; }
+.tabla table { border-collapse: collapse; font-family: var(--f-ui); font-size: var(--t--1); background: var(--superficie); }
+.tabla th, .tabla td { border: 1px solid var(--linea); padding: var(--e-2) var(--e-3); text-align: left; vertical-align: top; }
+.tabla th { background: var(--eje-tenue); font-weight: 650; }
+
+/* Lecturas numéricas de los laboratorios: cifras tabulares, nunca monoespaciadas */
+.dato { display: flex; justify-content: space-between; gap: var(--e-3); padding: 6px 0; border-bottom: 1px solid var(--linea); }
+.dato:last-child { border-bottom: 0; }
+.dato__etiqueta { color: var(--tinta-suave); }
+.dato__valor { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.lab__vista { background: var(--superficie); }
+.lab__vista > .lab__formula { padding: var(--e-4); }
+.lab__formula { overflow-x: auto; }
+.lab__controles > .boton { justify-self: start; }
+.producto__c { display: flex; flex-wrap: wrap; gap: var(--e-2); padding: 0 var(--e-4) var(--e-4); }
+.producto__c .es-activo { border-color: var(--magenta); color: var(--magenta); }
+
+/* Matriz editable: corchetes a los costados, casillas sin borde propio */
+.matriz-entrada { border: 0; padding: 0; margin: 0; display: grid; gap: var(--e-1); min-width: 0; }
+.matriz {
+  display: grid; grid-template-columns: repeat(var(--columnas), minmax(2.6rem, 3.6rem)); gap: 4px;
+  justify-content: start; padding: 4px 10px; position: relative; width: max-content; max-width: 100%;
+}
+.matriz::before, .matriz::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6px; border: 2px solid var(--tinta); }
+.matriz::before { left: 0; border-right: 0; }
+.matriz::after { right: 0; border-left: 0; }
+.matriz__casilla {
+  width: 100%; min-height: 40px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600;
+  border: 1px solid transparent; border-bottom-color: var(--linea); background: transparent; border-radius: 2px;
+}
+.matriz__casilla:focus { border-color: var(--eje); background: var(--eje-tenue); outline: none; }
+.matriz__casilla[aria-invalid] { border-color: var(--error); background: var(--error-tenue); }
+
+/* Juegos */
+.juego__area { display: grid; gap: var(--e-4); margin-top: var(--e-5); max-width: 760px; }
+.juego__matriz, .juego__ecuacion { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-medio); padding: var(--e-5) var(--e-4); font-size: 1.2em; overflow-x: auto; }
+.juego__afirmacion { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-medio); padding: var(--e-4); min-height: 6em; }
+.juego__controles, .juego__acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+.juego__controles select, .juego__k { min-height: 44px; padding: 0 var(--e-3); border: 1px solid var(--linea); border-radius: var(--r-chico); background: var(--superficie); }
+.juego__k { width: 5.5rem; }
+.juego__etiqueta { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 600; }
+.juego__contador { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; }
+.juego__valor { min-width: 2.5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-1); }
+.juego__lienzo .lienzo { width: 100%; aspect-ratio: 6 / 5; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-medio); }
+.juego__reloj { font-weight: 700; color: var(--eje); font-variant-numeric: tabular-nums; }
+.juego__aviso { min-height: 1.6em; color: var(--tinta-suave); }
+.juego__aviso:not(:empty) { border-left: 3px solid var(--eje); padding-left: var(--e-3); }
+.juego__fin { display: grid; gap: var(--e-3); justify-items: start; padding: var(--e-5); background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-medio); }
+.juego__puntaje { font: 850 var(--t-5) / 1 var(--f-ui); font-stretch: 88%; color: var(--eje); }
+
+/* Apuntes */
+.apuntes { list-style: none; padding: 0; margin: var(--e-5) 0 0; display: grid; gap: 2px; max-width: 760px; }
+.apuntes__item { display: grid; grid-template-columns: auto 1fr auto; gap: var(--e-3); align-items: center; padding: var(--e-3) var(--e-4); background: var(--superficie); border-left: 3px solid var(--eje); }
+.apuntes__item > svg { color: var(--eje); }
+.apuntes__cuerpo { display: grid; gap: 2px; min-width: 0; }
+.apuntes__titulo { font-weight: 650; text-decoration: none; }
+.apuntes__titulo:hover { text-decoration: underline; }
+.apuntes__meta { font-size: var(--t--1); color: var(--tinta-suave); }
+@media (max-width: 479px) { .apuntes__item { grid-template-columns: auto 1fr; } .apuntes__item > .boton { grid-column: 1 / -1; justify-self: start; } }
+
+/* Videos: enlaces numerados (son una secuencia real: el orden de las clases) */
+.videos__unidad { display: grid; gap: var(--e-4); margin-top: var(--e-3); }
+@media (min-width: 768px) { .videos__unidad { grid-template-columns: 1fr 1fr; } }
+.videos__titulo { font-size: var(--t-0); color: var(--tinta-suave); }
+.videos__lista { list-style: none; padding: 0; margin: var(--e-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.videos__lista a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--e-3); border: 1px solid var(--linea); border-radius: var(--r-chico); background: var(--superficie); text-decoration: none; font-weight: 600; font-size: var(--t--1); }
+.videos__lista a:hover { border-color: var(--eje); color: var(--eje); }
+
+/* Agradecimiento: una regla de cada color de la materia */
+.gracias { margin-top: var(--e-8); padding: var(--e-5) var(--e-5) var(--e-5) var(--e-5); border-left: 3px solid var(--azul); max-width: var(--medida); background: var(--superficie); display: grid; gap: var(--e-3); }
+.gracias__titulo { font-size: var(--t-2); font-weight: 800; letter-spacing: -0.02em; }
+.gracias__texto { font-family: var(--f-texto); font-size: calc(var(--t-0) * 1.04); line-height: 1.65; }
+.gracias__texto strong { font-weight: 650; }
+.gracias__texto a { color: var(--azul); }

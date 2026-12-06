@@ -1,0 +1,122 @@
+/* Hoja cuadriculada de la carpeta de Álgebra: papel frío, tinta azul-negra y renglones finos.
+   Birome azul = primer parcial (álgebra), verde = segundo parcial (geometría), magenta = final.
+   El rojo es solo para corregir (errores), como en el margen de una prueba. En oscuro, pizarrón verde y tizas.
+   Archivo (ancho variable) para títulos e interfaz, Newsreader para la teoría; las fórmulas, en KaTeX. */
+:root {
+  --papel: #f4f6f8;
+  --papel-2: #e8edf2;
+  --superficie: #ffffff;
+  --tinta: #1c2433;
+  --tinta-suave: #556074;
+  --cuadricula: #dde4ec;
+  --linea: #c6d0dc;
+  --azul: #2340b8;
+  --azul-tenue: #e3e8fa;
+  --verde: #0e7a5a;
+  --verde-tenue: #dcf1e9;
+  --magenta: #b8326f;
+  --magenta-tenue: #f8e3ec;
+  --ambar: #a86a00;
+  --ok: #1f7a46;
+  --ok-tenue: #e0f2e7;
+  --error: #c62e24;
+  --error-tenue: #fbe5e2;
+  /* Superficies y planos de los laboratorios 3D */
+  --superficie1: #2340b8;
+  --superficie2: #0e7a5a;
+  --deriv: #b8326f;
+  --integ: #a86a00;
+  --eje: var(--azul);
+  --eje-tenue: var(--azul-tenue);
+
+  --f-ui: 'Archivo', system-ui, sans-serif;
+  --f-texto: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+
+  /* Escala tipográfica modular 1.2 sobre 17px */
+  --t--1: 0.875rem;
+  --t-0: 1.0625rem;
+  --t-1: 1.275rem;
+  --t-2: 1.53rem;
+  --t-3: 1.836rem;
+  --t-4: 2.2rem;
+  --t-5: clamp(2.4rem, 7vw, 4.4rem);
+
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+
+  --r-chico: 4px;
+  --r-medio: 8px;
+  --medida: 68ch;
+  --gutter: 16px;
+  --barra: 56px;
+  --dock: 64px;
+  --lateral: 300px;
+  --paso-cuadricula: 24px;
+  color-scheme: light;
+}
+
+[data-parcial='2'], .eje-verde { --eje: var(--verde); --eje-tenue: var(--verde-tenue); }
+[data-parcial='3'], [data-parcial='integral'], .eje-final { --eje: var(--magenta); --eje-tenue: var(--magenta-tenue); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --papel: #142019;
+    --papel-2: #19281f;
+    --superficie: #1c2e24;
+    --tinta: #eef1e8;
+    --tinta-suave: #a9b9ab;
+    --cuadricula: #1f3127;
+    --linea: #30473a;
+    --azul: #9db8ff;
+    --azul-tenue: #1f2f4a;
+    --verde: #86e0b6;
+    --verde-tenue: #173c2c;
+    --magenta: #ff9cc6;
+    --magenta-tenue: #47213a;
+    --ambar: #f3d27a;
+    --ok: #9be29f;
+    --ok-tenue: #1b3d24;
+    --error: #ff8a7a;
+    --error-tenue: #4a1f1b;
+    --superficie1: #9db8ff;
+    --superficie2: #86e0b6;
+    --deriv: #ff9cc6;
+    --integ: #f3d27a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --papel: #142019;
+  --papel-2: #19281f;
+  --superficie: #1c2e24;
+  --tinta: #eef1e8;
+  --tinta-suave: #a9b9ab;
+  --cuadricula: #1f3127;
+  --linea: #30473a;
+  --azul: #9db8ff;
+  --azul-tenue: #1f2f4a;
+  --verde: #86e0b6;
+  --verde-tenue: #173c2c;
+  --magenta: #ff9cc6;
+  --magenta-tenue: #47213a;
+  --ambar: #f3d27a;
+  --ok: #9be29f;
+  --ok-tenue: #1b3d24;
+  --error: #ff8a7a;
+  --error-tenue: #4a1f1b;
+  --superficie1: #9db8ff;
+  --superficie2: #86e0b6;
+  --deriv: #ff9cc6;
+  --integ: #f3d27a;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --t-0: 1.125rem; }
+}
